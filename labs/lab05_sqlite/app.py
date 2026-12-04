@@ -13,7 +13,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from labs.lab05_sqlite import calculadora, painel, robustez  # noqa: E402
+from labs.lab05_sqlite import calculadora, impacto, painel, robustez  # noqa: E402
 
 st.set_page_config(page_title="Lab05 · SQLite", page_icon="🗄️", layout="wide")
 st.markdown("""<style>
@@ -31,15 +31,22 @@ def dados() -> dict:
     return painel.carregar()
 
 
+@st.cache_data
+def dados_impacto() -> dict:
+    return impacto.carregar()
+
+
 d = dados()
 n = painel.numeros(d)
+imp = impacto.numeros(dados_impacto())
 _n, _vezes, _ms = robustez._n, robustez._vezes, robustez._ms
 
 # ------------------------------------------------------------------------------------------ resposta primeiro
 st.title("SQLite: qual configuração usar?")
 st.markdown("Estudo experimental do **Lab05** (Laboratório de Experimentação de Software) sobre o banco de dados "
             "que roda dentro de celulares, navegadores e sistemas operacionais. "
-            f"[Repositório]({painel.REPOSITORIO}) · [GitHub Projects]({painel.PROJECTS})")
+            f"[Repositório]({painel.REPOSITORIO}) · [GitHub Projects]({painel.PROJECTS}) · "
+            f"[Relatório final]({painel.REPOSITORIO}/blob/master/docs/lab05/relatorio_final.md)")
 
 r = painel.resposta(n)
 with st.container(border=True):
@@ -76,8 +83,8 @@ with st.expander("📖 Termos usados no dashboard"):
     for termo, explicacao in painel.GLOSSARIO:
         st.markdown(f"- **{termo}:** {explicacao}")
 
-evid, decida, metodo, limites = st.tabs(["📊 Evidências", "🧭 Decida para o seu app", "🔬 Como medimos",
-                                         "⚠️ Limites"])
+evid, impacto_aba, decida, metodo, limites = st.tabs(["📊 Evidências", "🌍 Impacto", "🧭 Decida para o seu app",
+                                                      "🔬 Como medimos", "⚠️ Limites"])
 
 # ------------------------------------------------------------------------------------------------ evidencias
 with evid:
@@ -118,6 +125,44 @@ with evid:
                 "efeito é praticamente nulo em todos os ambientes. **A magnitude muda bastante**: o tamanho do "
                 "ganho depende do aparelho e do sistema.")
 
+# ----------------------------------------------------------------------------------------------------- impacto
+with impacto_aba:
+    cel, pad, wal = imp["cel"], imp["padrao"], imp["wal"]
+    st.markdown("##### Quem já usa o WAL e quem fica no padrão")
+    st.markdown("Na documentação oficial, **Android** (9+ e Room) e **Apple** (Core Data, desde o iOS 7) já usam "
+                "`WAL` por padrão, e o **Firefox** usa exatamente `WAL/FULL`. Ficam no padrão `DELETE/FULL` os apps "
+                "que usam o SQLite sem configurar nada, inclusive **qualquer programa em Python** (conferimos no "
+                "nosso ambiente).")
+    st.markdown("##### 5. Quanto cada gravação espera?")
+    st.caption("**Como ler:** cada par de barras é um ambiente. Laranja-avermelhado é o padrão; azul, o `WAL/FULL`. "
+               "Barra menor = gravação mais rápida. A escala é logarítmica porque os ambientes vão de 0,1 a 10 ms.")
+    st.plotly_chart(painel.custo_gravacao(d["custo"]), width="stretch", config=GRAFICO)
+    st.markdown(f"➜ O `WAL/FULL` economiza de **{impacto._ms(imp['eco_min'])} a {impacto._ms(imp['eco_max'])}** "
+                f"por gravação ({robustez._pct(imp['fracao_min'])} a {robustez._pct(imp['fracao_max'])} do tempo). "
+                f"No iPhone 11, são **{_n(cel['economia_min_por_milhao'], 1)} minutos** a menos a cada 1 milhão de "
+                "gravações.")
+    with st.container(border=True):
+        st.markdown("**Ordem de grandeza (cenário, não medição)**")
+        st.markdown(f"Se cada um dos **2,5 bilhões** de dispositivos Apple ativos fizesse **uma única gravação por "
+                    f"dia** no padrão, com a economia medida no iPhone 11 ({impacto._ms(cel['economia_ms'])}):")
+        st.markdown(f"> {impacto._ms(cel['economia_ms'])} × 2,5 bilhões × 1 ÷ 3.600 s = "
+                    f"**{_n(imp['apple_h'], 0)} horas de espera por dia**, somadas entre os aparelhos.")
+        st.caption("É o custo que Apple e Google evitaram ao adotar o WAL. Fontes: Apple, resultados de 29/01/2026; "
+                   "Google I/O 2022; sqlite.org/mostdeployed (acesso em 26/11/2026). O parâmetro \"1 gravação por "
+                   "dia\" é nosso, para mostrar a escala; um app real grava muito mais.")
+    st.markdown("##### O que isso significa")
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        st.markdown("**Para quem desenvolve**")
+        st.markdown("- Use `PRAGMA journal_mode=WAL` e mantenha `synchronous=FULL`.\n"
+                    "- Se precisar ficar no `DELETE`, use `synchronous=EXTRA`.\n"
+                    "- Use `NORMAL` só para dados que podem ser refeitos (cache, rascunho).")
+    with c2:
+        st.markdown("**Para quem usa os apps**")
+        st.markdown(f"- No padrão, uma queda de energia apagou a última coisa salva em **{int(pad['rodadas_com_perda'])}"
+                    f" de {int(pad['rodadas'])}** quedas; no `WAL/FULL`, em **{int(wal['rodadas_com_perda'])}**.\n"
+                    "- No WAL, a tela continua respondendo enquanto o app sincroniza.")
+
 # ------------------------------------------------------------------------------------------------- calculadora
 with decida:
     calculadora.render(st, d["calculadora"])
@@ -153,7 +198,10 @@ with metodo:
         st.markdown(painel.tabela_md(painel.CATEGORIAS))
         st.markdown("##### O que veio dos labs anteriores")
         st.markdown("- **Lab01:** coleta por script e Kanban no GitHub Projects.\n"
-                    "- **Lab02:** tratamentos e piloto antes da coleta completa.\n"
+                    "- **Lab02:** tratamentos, contrabalanceamento (virou os blocos sorteados), piloto e Wilcoxon "
+                    "pareado.\n"
+                    "- **Lab03:** a pergunta \"o que acontece quando falha?\" das métricas DORA virou o teste de "
+                    "durabilidade (as métricas DORA em si não se aplicam a uma biblioteca embutida).\n"
                     "- **Lab04:** escolha do teste pela escala, simulação de poder, intervalos de proporção e "
                     "dashboard.")
 
@@ -161,6 +209,13 @@ with metodo:
 with limites:
     st.markdown("##### Ameaças à validade e como foram tratadas")
     st.markdown(painel.tabela_md(painel.AMEACAS))
+    st.markdown("##### Limitações e trabalhos futuros")
+    st.markdown("- **Sem Android:** não conseguimos um aparelho a tempo; os comandos e os scripts estão prontos para "
+                "repetir a coleta.\n"
+                "- **Queda de energia só no Linux** (ext4 no WSL2): os outros sistemas não permitem derrubar o sistema "
+                "sem acesso de administrador.\n"
+                "- **Próximos passos:** queda de energia real, outros sistemas de arquivos (NTFS, APFS, F2FS), a "
+                "versão 3.54 e cargas de apps reais.")
     st.markdown("##### O que o estudo não afirma")
     for x in painel.nao_afirma(d):
         st.markdown(f"- {x}")

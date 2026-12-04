@@ -9,7 +9,7 @@ from __future__ import annotations
 import pandas as pd
 import plotly.graph_objects as go
 
-from labs.lab05_sqlite import calculadora, cores, robustez
+from labs.lab05_sqlite import calculadora, cores, impacto, robustez
 
 PROCESSADOS = robustez.PROCESSADOS
 REPOSITORIO = "https://github.com/JoaoRajao/lab-medicao"
@@ -42,11 +42,12 @@ GLOSSARIO = [
 # ---------------------------------------------------------------------------------------------------- dados
 def carregar() -> dict:
     testes = pd.read_csv(PROCESSADOS / "testes_hipoteses.csv")
-    rep = robustez.replicacao(robustez.carregar_coletas())
+    coletas = robustez.carregar_coletas()
+    rep = robustez.replicacao(coletas)
     dur = robustez.resumo_durabilidade(robustez.carregar_durabilidade())
     return {"testes": testes, "replicacao": rep, "comparacao": robustez.comparar_ambientes(rep),
             "durabilidade": dur, "concorrencia": robustez.replica_concorrencia(),
-            "calculadora": calculadora.carregar()}
+            "calculadora": calculadora.carregar(), "custo": impacto.custo_por_transacao(coletas)}
 
 
 def numeros(d: dict) -> dict:
@@ -184,6 +185,25 @@ def concorrencia(replica: pd.DataFrame) -> go.Figure:
     return _layout(fig, "A tela trava quando o app grava ao mesmo tempo?", 360, legenda=True)
 
 
+def custo_gravacao(custo: pd.DataFrame) -> go.Figure:
+    """Tempo por gravacao no padrao e no WAL/FULL, por ambiente (escala log: os ambientes vao de 0,1 a 10 ms)."""
+    fig = go.Figure()
+    for (j, s), coluna in ((("DELETE", "FULL"), "ms_padrao"), (("WAL", "FULL"), "ms_wal_full")):
+        fig.add_trace(go.Bar(
+            y=custo["ambiente"], x=custo[coluna], name=_rotulo_config(j, s), orientation="h",
+            marker={"color": cores.config(j, s)}, text=[f"<b>{impacto._ms(v)}</b>" for v in custo[coluna]],
+            textposition="outside", textfont={"color": cores.TEXTO}, cliponaxis=False,
+            hovertemplate="<b>%{y}</b> · " + _rotulo_config(j, s) + "<br>%{x:.2f} ms por gravação<extra></extra>"))
+    marcas = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20]
+    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.1)
+    fig.update_xaxes(type="log", range=[-1.15, 1.5], tickvals=marcas,
+                     ticktext=[f"{robustez._n(m, 1 if m < 1 else 0)} ms" for m in marcas],
+                     minor={"showgrid": False, "ticks": ""},
+                     title="tempo de cada gravação (1 transação com 1 INSERT) · escala log · menor é melhor")
+    fig.update_yaxes(autorange="reversed")
+    return _layout(fig, "Quanto cada gravação espera no padrão e no WAL", 440, legenda=True)
+
+
 def replicacao(rep: pd.DataFrame) -> go.Figure:
     """Uma linha por comparacao; dentro dela, um ponto por ambiente, cada um com cor e formato proprios."""
     ambientes = list(dict.fromkeys(rep["ambiente"]))
@@ -239,19 +259,20 @@ def veredito(n: dict) -> str:
 
 
 CATEGORIAS = pd.DataFrame([
-    ("Natureza", "**Aplicada**", "Responde a uma decisão prática de configuração de quem desenvolve apps e sistemas."),
+    ("Natureza", "**Aplicada**", "Responde a uma decisão prática de configuração de quem desenvolve apps e sistemas; "
+                                 "o produto é uma recomendação e uma calculadora."),
     ("Objetivos", "**Explicativa**", "Busca causa e efeito entre configuração e desempenho, manipulando a "
                                      "configuração (com parte descritiva)."),
     ("Abordagem", "**Quantitativa**", "Métricas em escala de razão (vazão, latência) e contagens (transações "
                                       "perdidas)."),
     ("Procedimentos", "**Experimental + documental**", "Experimentos controlados (desempenho, durabilidade, "
                                                       "concorrência) e configurações de produção em fontes oficiais."),
-    ("Tempo", "**Transversal**", "Medições em uma janela curta, com as versões atuais de cada ambiente."),
+    ("Tempo", "**Transversal**", "Medições entre 19/11 e 27/11/2026, com a versão que cada ambiente traz de fábrica."),
     ("Controle", "**Laboratório**", "Blocos com ordem sorteada, banco novo por medição, falhas provocadas de forma "
                                     "controlada."),
-    ("Nível de evidência", "**Alto (interna) · moderado (externa)**", "Causalidade sustentada pelo desenho "
-                                                                     "aleatorizado; direção replicada em 6 "
-                                                                     "ambientes, magnitude não."),
+    ("Nível de evidência", "**Alto (interna e direção) · moderado (externa)**",
+     "Causalidade sustentada pelo desenho aleatorizado; direção replicada em 6 ambientes, magnitude não; queda de "
+     "energia só no Linux; sem Android."),
 ], columns=["Categoria", "Classificação", "Por quê"])
 
 AMEACAS = pd.DataFrame([
@@ -262,7 +283,11 @@ AMEACAS = pd.DataFrame([
     ("Construto", "Leitura avulsa mede o custo de abrir transação, não só a leitura", "Carga extra de leitura em "
                                                                                       "uma transação (E-1)."),
     ("Construto", "Durabilidade só pela documentação", "Medida: 250 falhas provocadas (processo e queda do sistema)."),
+    ("Conclusão", "Poder baixo para diferenças de 1–2%", "Simulado: 58% para 2%, 100% para 5%. Não afirmamos que a "
+                                                         "leitura em 1 transação é igual nos dois modos."),
     ("Externa", "Uma máquina, um sistema", "Replicação em 6 ambientes, incluindo GitHub Actions e um iPhone 11."),
+    ("Externa", "Sem Android", "Nenhum aparelho disponível a tempo; fica a documentação oficial (WAL por padrão) e "
+                               "a direção replicada nos outros ambientes."),
     ("Externa", "Carga sintética", "Escopo declarado: transações pequenas, um escritor; não vale para cargas "
                                    "analíticas nem alta concorrência."),
 ], columns=["Tipo", "Ameaça", "Como foi tratada"])
@@ -287,6 +312,9 @@ def nao_afirma(d: dict) -> list[str]:
 NAO_AFIRMA = [
     "A queda de energia foi simulada só no Linux (`sysrq b`); no iPhone e no GitHub Actions não é possível simular.",
     "Não medimos apps reais em produção, só cargas sintéticas que imitam o padrão de um app.",
+    "Não medimos o Android: não conseguimos um aparelho a tempo da coleta.",
+    "Não afirmamos quantas horas o mundo economiza: a conta de impacto é um cenário com parâmetro explícito "
+    "(uma gravação por aparelho por dia).",
     "No iPhone e no macOS, o `FULL` não força a gravação física por padrão (`fullfsync`): o custo do `FULL` ali é "
     "menor, e a durabilidade não foi testada.",
 ]
@@ -296,4 +324,5 @@ python -m labs.lab05_sqlite.analise                                          # t
 python -m labs.lab05_sqlite.durabilidade                                     # 250 falhas (~30 min, WSL2)
 python -m labs.lab05_sqlite.concorrencia                                     # leitura x escrita (~15 min)
 python -m labs.lab05_sqlite.robustez                                         # replicação e relatório
+python -m labs.lab05_sqlite.impacto                                          # impacto (#125)
 streamlit run labs/lab05_sqlite/app.py                                       # este dashboard"""
