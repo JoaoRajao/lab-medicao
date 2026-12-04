@@ -4,7 +4,7 @@
 
 **Grupo:** Pedro Moreira Ramos, Otávio Salomão Ferreira e João Vitor Pedersoli Rajão
 
-**Repositório:** <https://github.com/JoaoRajao/lab-medicao> · **GitHub Projects:** <https://github.com/users/JoaoRajao/projects/4> · **Dashboard:** `streamlit run labs/lab05_sqlite/app.py`
+**Repositório:** <https://github.com/JoaoRajao/lab-medicao> · **GitHub Projects:** <https://github.com/users/JoaoRajao/projects/4> · **Dashboard:** <https://joaorajao-lab-medicao-labslab04-ciapp-jw2ure.streamlit.app/lab05> (ou localmente: `streamlit run labs/lab05_sqlite/app.py`)
 
 > **Formato escolhido (seção 8):** este relatório em Markdown, versionado ao lado do código e dos dados, mais um **dashboard interativo** (Streamlit) que mostra a resposta primeiro e traz uma calculadora para o leitor decidir a configuração do próprio app. A **apresentação** é uma **reunião simulada com o CTO** de uma empresa que mantém um app, com demonstração ao vivo do dashboard ([roteiro](apresentacao.md)). Todos os números deste texto vêm dos dados versionados, por meio dos documentos gerados por script: [`resultados.md`](resultados.md), [`robustez.md`](robustez.md) e [`impacto.md`](impacto.md).
 

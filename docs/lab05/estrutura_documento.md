@@ -1,6 +1,6 @@
 # Lab05 — Estrutura do documento final (#129)
 
-> **Formato escolhido (#127):** relatório em Markdown versionado ([`relatorio_final.md`](relatorio_final.md)) + dashboard interativo (`streamlit run labs/lab05_sqlite/app.py`). Apresentação: reunião simulada com um CTO, com demonstração ao vivo do dashboard ([`apresentacao.md`](apresentacao.md)).
+> **Formato escolhido (#127):** relatório em Markdown versionado ([`relatorio_final.md`](relatorio_final.md)) + dashboard interativo ([publicado](https://joaorajao-lab-medicao-labslab04-ciapp-jw2ure.streamlit.app/lab05); localmente `streamlit run labs/lab05_sqlite/app.py`). Apresentação: reunião simulada com um CTO, com demonstração ao vivo do dashboard ([`apresentacao.md`](apresentacao.md)).
 
 | # | Seção (seção 8 do enunciado) | Onde está | Vem de | Situação |
 | --- | --- | --- | --- | --- |

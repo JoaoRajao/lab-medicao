@@ -10,7 +10,7 @@
 streamlit run labs/lab05_sqlite/app.py
 ```
 
-Abrir em tela cheia (`F11`), zoom do navegador em 110%, na aba **📊 Evidências**. Deixar o [relatório final](relatorio_final.md) aberto em outra aba para perguntas.
+Ou usar a versão publicada: <https://joaorajao-lab-medicao-labslab04-ciapp-jw2ure.streamlit.app/lab05> (abrir alguns minutos antes: o Streamlit Cloud "acorda" o app no primeiro acesso). Abrir em tela cheia (`F11`), zoom do navegador em 110%, na aba **📊 Evidências**. Deixar o [relatório final](relatorio_final.md) aberto em outra aba para perguntas.
 
 **Papéis:** um integrante faz o papel do grupo (apresentador) e outro, o do CTO (perguntas em itálico). A divisão abaixo é uma sugestão; o professor pode pedir a qualquer integrante qualquer parte, então **todos ensaiam o roteiro inteiro**.
 
