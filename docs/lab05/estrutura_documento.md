@@ -1,25 +1,25 @@
 # Lab05 — Estrutura do documento final (#129)
 
-> **Esqueleto adiantado na S01.** Lista o que o documento final precisa cobrir (seção 8 do enunciado) e de qual issue vem cada parte. O formato (relatório, artigo SBC/IEEE, dashboard, site etc.) será escolhido no rascunho da S03 (#127). Esta estrutura serve para qualquer formato.
+> **Formato escolhido (#127):** relatório em Markdown versionado ([`relatorio_final.md`](relatorio_final.md)) + dashboard interativo (`streamlit run labs/lab05_sqlite/app.py`). Apresentação: reunião simulada com um CTO, com demonstração ao vivo do dashboard ([`apresentacao.md`](apresentacao.md)).
 
-| # | Seção | O que deve conter | Vem de | Situação |
+| # | Seção (seção 8 do enunciado) | Onde está | Vem de | Situação |
 | --- | --- | --- | --- | --- |
-| 1 | O software | Por que o SQLite é real, está em operação e tem alto impacto, com números, fontes e data de acesso | #117 (`proposta.md`, seção 1) | Pronto |
-| 2 | Pergunta e caminho | Pergunta de pesquisa, caminho escolhido e por quê; objetivo GQM, perguntas e métricas | #118 | S01 |
-| 3 | Classificação da pesquisa | As 7 categorias, cada uma com justificativa (versão revisada) | #118 → #126 | S01 / S03 |
-| 4 | Método | Hipóteses, variáveis, desenho em blocos, ambiente, instrumentação, ética e escalas das métricas | #118, #119 | S01 |
-| 5 | Conceitos da teórica | Onde aparecem GQM, entidades e atributos, escalas, ISO/IEC 25010, Goodhart, hipóteses e tamanho do efeito | todas | S03 |
-| 6 | Reaproveitamento dos labs | O que veio do Lab01–Lab04 e o que foi feito do zero | #119, #127 | S03 |
-| 7 | Resultados | Estatística descritiva, testes, tamanho do efeito e gráficos, coerentes com a escala de cada métrica | #121, #122 | S02 |
-| 8 | Ameaças à validade | Os 4 tipos, com mitigação e situação | #123 (`ameacas_validade.md`) | Rascunho |
-| 9 | Impacto | O que o resultado significa para quem usa o SQLite, com a conta, as fontes e o que **não** é possível afirmar | #125 | S03 |
-| 10 | Conclusões e limitações | "O que o estudo mostrou?" e "o que isso significa para quem usa esse software?" | #126 | S03 |
-| 11 | Reprodutibilidade | Comandos para coletar e analisar, semente, versões, links do repositório e do GitHub Projects | #119, #121 | S02 |
+| 1 | O software: real, em operação, alto impacto | Relatório §1 · [`proposta.md`](proposta.md) §1 | #117 | Pronto |
+| 2 | Pergunta e caminho; GQM | Relatório §2 | #118 | Pronto |
+| 3 | 7 categorias (versão final) | Relatório §3 · dashboard, aba Como medimos | #118 → #126 | Pronto |
+| 4 | Método: hipóteses, variáveis, desenho, instrumentação, ética | Relatório §4 | #118, #119, #137 | Pronto |
+| 5 | Conceitos da teórica | Relatório §5 | todas | Pronto |
+| 6 | Reaproveitamento dos labs | Relatório §6 · dashboard, aba Como medimos | #119, #127 | Pronto |
+| 7 | Resultados | Relatório §7 · [`resultados.md`](resultados.md) · [`robustez.md`](robustez.md) · dashboard, aba Evidências | #121, #122, #137 | Pronto |
+| 8 | Ameaças à validade (4 tipos) | Relatório §8 · [`ameacas_validade.md`](ameacas_validade.md) · dashboard, aba Limites | #123, #126 | Pronto |
+| 9 | Impacto e o que não é possível afirmar | Relatório §9 · [`impacto.md`](impacto.md) · dashboard, aba Impacto | #125 | Pronto |
+| 10 | Conclusões e limitações | Relatório §10 · dashboard, abas Impacto e Limites | #126 | Pronto |
+| 11 | Reprodutibilidade | Relatório §11 | #119, #121 | Pronto |
 
 ## Checklist de entrega (#129)
 
-- [ ] Todas as seções acima preenchidas no formato escolhido (#127).
-- [ ] Números do texto conferidos com os dados versionados (sem digitar resultados à mão).
-- [ ] Fontes com link e data de acesso.
-- [ ] Links do repositório e do GitHub Projects no início do documento.
-- [ ] Cada integrante revisou as seções que não escreveu (o professor pode perguntar qualquer parte).
+- [x] Todas as seções acima preenchidas no formato escolhido (#127).
+- [x] Números do texto conferidos com os dados versionados: documentos gerados por script (`resultados`, `robustez`, `impacto`) e números-chave do relatório conferidos por `tests/lab05/test_impacto.py`.
+- [x] Fontes com link e data de acesso.
+- [x] Links do repositório e do GitHub Projects no início do documento, da proposta e do dashboard.
+- [ ] Cada integrante revisou as seções que não escreveu (o professor pode perguntar qualquer parte): ensaio da apresentação (#130).
