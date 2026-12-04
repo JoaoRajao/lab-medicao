@@ -226,5 +226,15 @@ def main() -> None:
     st.divider()
 
 
+def lab05() -> None:
+    """Dashboard do Lab05 servido pelo mesmo deploy do Streamlit Community Cloud (pagina /lab05)."""
+    import runpy
+
+    runpy.run_path(str(ROOT / "labs" / "lab05_sqlite" / "app.py"), run_name="__main__")
+
+
 if __name__ == "__main__":
-    main()
+    st.navigation([
+        st.Page(main, title="Lab04 — Taxa de falha do CI", icon="📊", url_path="lab04", default=True),
+        st.Page(lab05, title="Lab05 — SQLite", icon="🗄️", url_path="lab05"),
+    ], position="top").run()
