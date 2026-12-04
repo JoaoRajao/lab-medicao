@@ -52,6 +52,7 @@ Cada lab novo segue o mesmo padrao: uma pasta em `labs/`, um subdiretorio homoni
 | Lab02 | Assistentes de IA vs. codificacao manual, experimento controlado (RQ1-RQ3) | [`labs/lab02_ia_vs_manual/README.md`](labs/lab02_ia_vs_manual/README.md), relatorios em [`docs/lab02/`](docs/lab02/) |
 | Lab03 | Mineracao de metricas DORA em repositorios open-source (RQ01-RQ08) | [`labs/lab03_dora/README.md`](labs/lab03_dora/README.md) |
 | Lab04 | Testes de hipotese para taxa de falha de CI (P4) | [`labs/lab04_ci/README.md`](labs/lab04_ci/README.md) |
+| Lab05 | SQLite em producao: journal (WAL x DELETE), sincronizacao, durabilidade e concorrencia | [`docs/lab05/relatorio_final.md`](docs/lab05/relatorio_final.md), dashboard `streamlit run labs/lab05_sqlite/app.py` |
 
 ## Como criar um lab novo
 

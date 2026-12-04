@@ -356,6 +356,35 @@ def simular_poder_piloto(
     return pd.DataFrame(linhas)
 
 
+EFEITOS_PEQUENOS = (1.01, 1.02, 1.05)
+
+
+def simular_poder_efeitos_pequenos(
+    df: pd.DataFrame,
+    efeitos: tuple[float, ...] = EFEITOS_PEQUENOS,
+    n_blocos: int = 30,
+    reps: int = SIM_REPS,
+    alpha: float = ALPHA,
+    seed: int = SEED,
+) -> pd.DataFrame:
+    """Poder do Wilcoxon pareado bicaudal com n=30 para diferencas de 1% a 5% na leitura em transacao unica.
+
+    A simulacao do piloto usa os efeitos grandes do piloto (3x, 6,8x, 157x), entao o poder de 100% ali e esperado.
+    A documentacao preve o WAL "1-2% mais lento" na leitura: aqui medimos se 30 blocos detectariam isso, com a
+    variabilidade observada na propria coleta completa (E-1).
+    """
+    rng = np.random.default_rng(seed)
+    a, b = _extrair_pares_por_bloco(df, "leitura_transacao", ("WAL", "FULL"), ("DELETE", "FULL"))
+    dp_log = float(np.std(np.log(a / b), ddof=1))
+    linhas = []
+    for efeito in efeitos:
+        amostras = rng.normal(loc=np.log(efeito), scale=dp_log, size=(reps, n_blocos))
+        p = stats.wilcoxon(amostras, axis=1, alternative="two-sided").pvalue
+        linhas.append({"carga": "leitura_transacao", "n_blocos": n_blocos, "efeito_razao": efeito,
+                       "dp_log_razao": dp_log, "repeticoes": reps, "poder_simulado": float(np.mean(p < alpha))})
+    return pd.DataFrame(linhas)
+
+
 def executar_analise(
     caminho_completa: Path = RAW_COMPLETA,
     caminho_piloto: Path = RAW_PILOTO,
@@ -370,7 +399,9 @@ def executar_analise(
     atipicos = detectar_atipicos(df)
     testes = executar_testes_hipoteses(df)
     poder = simular_poder_piloto(piloto_df)
+    poder_pequenos = simular_poder_efeitos_pequenos(df)
 
+    poder_pequenos.to_csv(saida_dir / "simulacao_poder_efeitos_pequenos.csv", index=False, lineterminator="\n")
     descritiva.to_csv(saida_dir / "descritiva.csv", index=False, lineterminator="\n")
     atipicos.to_csv(saida_dir / "atipicos.csv", index=False, lineterminator="\n")
     testes.to_csv(saida_dir / "testes_hipoteses.csv", index=False, lineterminator="\n")
@@ -384,6 +415,7 @@ def executar_analise(
         "seed": SEED,
         "testes": testes.to_dict(orient="records"),
         "poder_piloto": poder.to_dict(orient="records"),
+        "poder_efeitos_pequenos": poder_pequenos.to_dict(orient="records"),
     }
     (saida_dir / "resumo.json").write_text(
         json.dumps(resumo, indent=2, ensure_ascii=False) + "\n",
@@ -394,6 +426,7 @@ def executar_analise(
         "atipicos": atipicos,
         "testes": testes,
         "poder": poder,
+        "poder_pequenos": poder_pequenos,
     }
 
 
@@ -412,6 +445,8 @@ def main() -> int:
     print(resultados["testes"][cols].to_string(index=False))
     print("\nSimulacao de poder (piloto -> n=30):")
     print(resultados["poder"][["hipotese", "erro_tipo_i_simulado", "poder_simulado"]].to_string(index=False))
+    print("\nPoder para efeitos pequenos (leitura em transacao unica, n=30):")
+    print(resultados["poder_pequenos"][["efeito_razao", "poder_simulado"]].to_string(index=False))
     return 0
 
 

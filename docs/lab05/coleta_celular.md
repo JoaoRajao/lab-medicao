@@ -1,5 +1,7 @@
 # Lab05 — Coleta em celulares (iPhone e Android)
 
+> **Situação final:** a coleta foi feita no **iPhone 11** (`coleta_iphone` e `concorrencia_iphone`). **Não conseguimos um aparelho Android** a tempo; os comandos abaixo ficam como roteiro para repetir o estudo (trabalho futuro), e os scripts reconhecem um `coleta_android.csv` novo automaticamente.
+
 Roda a coleta completa e o teste de concorrência no armazenamento real do celular. Os dois scripts usam só a biblioteca padrão do Python. Nenhum dado pessoal é coletado: o arquivo `*_ambiente.json` guarda só versões, sistema e processador.
 
 | Teste | iPhone | Android | Por quê |
@@ -19,13 +21,13 @@ mkdir lab05
 cd lab05
 curl -L -o coleta.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/master/labs/lab05_sqlite/coleta.py
 python3 coleta.py --repeticoes 30 --nome coleta_iphone
-curl -L -o concorrencia.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/feature/lab05s03-durabilidade-pedro/labs/lab05_sqlite/concorrencia.py
+curl -L -o concorrencia.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/master/labs/lab05_sqlite/concorrencia.py
 python3 concorrencia.py --threads --nome concorrencia_iphone
 ```
 
 Os arquivos ficam em **Arquivos › No meu iPhone › a-Shell › lab05 › data › raw**.
 
-## Android (app Termux)
+## Android (app Termux) — não coletado, roteiro para repetir
 
 Instale o Termux pelo **F-Droid** (f-droid.org) ou pela página oficial de versões (github.com/termux/termux-app/releases). A versão da Play Store pode estar desatualizada. O Android vai pedir para permitir a instalação de fora da loja; depois da coleta, o app pode ser desinstalado.
 
@@ -39,7 +41,7 @@ getprop ro.product.model > modelo.txt
 getprop ro.build.version.release >> modelo.txt
 curl -L -o coleta.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/master/labs/lab05_sqlite/coleta.py
 python coleta.py --repeticoes 30 --nome coleta_android
-curl -L -o concorrencia.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/feature/lab05s03-durabilidade-pedro/labs/lab05_sqlite/concorrencia.py
+curl -L -o concorrencia.py https://raw.githubusercontent.com/JoaoRajao/lab-medicao/master/labs/lab05_sqlite/concorrencia.py
 python concorrencia.py --threads --nome concorrencia_android
 cp data/raw/* modelo.txt ~/storage/downloads/
 ```

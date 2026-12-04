@@ -1,5 +1,7 @@
 # Lab05 — Proposta (Lab05S01)
 
+**Repositório:** <https://github.com/JoaoRajao/lab-medicao> · **GitHub Projects:** <https://github.com/users/JoaoRajao/projects/4> · **Documento final:** [`relatorio_final.md`](relatorio_final.md)
+
 **Software estudado: SQLite**, o motor de banco de dados SQL embutido em celulares, navegadores, sistemas operacionais e linguagens de programação.
 
 **Caminhos (combinados, seção 2b do enunciado):**

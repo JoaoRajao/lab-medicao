@@ -160,5 +160,31 @@
       "erro_tipo_i_simulado": 0.044,
       "poder_simulado": 1.0
     }
+  ],
+  "poder_efeitos_pequenos": [
+    {
+      "carga": "leitura_transacao",
+      "n_blocos": 30,
+      "efeito_razao": 1.01,
+      "dp_log_razao": 0.04827027815439359,
+      "repeticoes": 5000,
+      "poder_simulado": 0.1786
+    },
+    {
+      "carga": "leitura_transacao",
+      "n_blocos": 30,
+      "efeito_razao": 1.02,
+      "dp_log_razao": 0.04827027815439359,
+      "repeticoes": 5000,
+      "poder_simulado": 0.5754
+    },
+    {
+      "carga": "leitura_transacao",
+      "n_blocos": 30,
+      "efeito_razao": 1.05,
+      "dp_log_razao": 0.04827027815439359,
+      "repeticoes": 5000,
+      "poder_simulado": 0.9992
+    }
   ]
 }
