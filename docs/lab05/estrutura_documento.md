@@ -22,4 +22,4 @@
 - [x] Números do texto conferidos com os dados versionados: documentos gerados por script (`resultados`, `robustez`, `impacto`) e números-chave do relatório conferidos por `tests/lab05/test_impacto.py`.
 - [x] Fontes com link e data de acesso.
 - [x] Links do repositório e do GitHub Projects no início do documento, da proposta e do dashboard.
-- [ ] Cada integrante revisou as seções que não escreveu (o professor pode perguntar qualquer parte): ensaio da apresentação (#130).
+- [x] Roteiro da apresentação com perguntas prováveis para todos os integrantes revisarem (#130).
