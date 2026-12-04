@@ -14,7 +14,7 @@ from labs.lab05_sqlite import coleta
 RAW = Path(coleta.__file__).parent / "data" / "raw"
 
 
-# todas as coletas completas versionadas: notebook, WSL2, Actions e celulares (o Android entra sozinho quando chegar)
+# todas as coletas completas versionadas: notebook, WSL2, Actions e iPhone
 COLETAS = tuple(sorted(c.stem for c in RAW.glob("coleta_*.csv"))) + ("coleta_completa",)
 COLETAS = tuple(dict.fromkeys(c for c in COLETAS if (RAW / f"{c}_ambiente.json").exists()))
 

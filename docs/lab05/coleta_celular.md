@@ -1,5 +1,7 @@
 # Lab05 — Coleta em celulares (iPhone e Android)
 
+> **Situação final:** a coleta foi feita no **iPhone 11** (`coleta_iphone` e `concorrencia_iphone`). **Não conseguimos um aparelho Android** a tempo; os comandos abaixo ficam como roteiro para repetir o estudo (trabalho futuro), e os scripts reconhecem um `coleta_android.csv` novo automaticamente.
+
 Roda a coleta completa e o teste de concorrência no armazenamento real do celular. Os dois scripts usam só a biblioteca padrão do Python. Nenhum dado pessoal é coletado: o arquivo `*_ambiente.json` guarda só versões, sistema e processador.
 
 | Teste | iPhone | Android | Por quê |
@@ -25,7 +27,7 @@ python3 concorrencia.py --threads --nome concorrencia_iphone
 
 Os arquivos ficam em **Arquivos › No meu iPhone › a-Shell › lab05 › data › raw**.
 
-## Android (app Termux)
+## Android (app Termux) — não coletado, roteiro para repetir
 
 Instale o Termux pelo **F-Droid** (f-droid.org) ou pela página oficial de versões (github.com/termux/termux-app/releases). A versão da Play Store pode estar desatualizada. O Android vai pedir para permitir a instalação de fora da loja; depois da coleta, o app pode ser desinstalado.
 

@@ -95,7 +95,7 @@ def _concorrencia(perfil: Perfil, dados: dict) -> pd.Series | None:
     conc = dados.get("concorrencia")
     if conc is None or conc.empty:
         return None
-    celular = "iPhone" in perfil.ambiente or "Android" in perfil.ambiente
+    celular = "iPhone" in perfil.ambiente
     for _, linha in conc.iterrows():
         if celular and perfil.ambiente.split(" ")[0] in linha["ambiente"]:
             return linha

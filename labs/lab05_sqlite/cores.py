@@ -22,7 +22,6 @@ AMBIENTE = {
     "Actions · Windows": "#117733",
     "Actions · macOS": "#999933",
     "iPhone 11 · iOS": "#CC6677",
-    "Android": "#882255",
 }
 
 

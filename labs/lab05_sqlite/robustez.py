@@ -36,11 +36,9 @@ DOC = Path(__file__).resolve().parents[2] / "docs" / "lab05" / "robustez.md"
 # rotulo -> arquivo em data/raw; o primeiro e a referencia. Os que nao existirem sao ignorados.
 AMBIENTES = {"Notebook · Windows": "coleta_completa", "Notebook · Linux (WSL2)": "coleta_linux",
              "Actions · Ubuntu": "coleta_actions_Linux", "Actions · Windows": "coleta_actions_Windows",
-             "Actions · macOS": "coleta_actions_macOS", "iPhone 11 · iOS": "coleta_iphone",
-             "Android": "coleta_android"}
+             "Actions · macOS": "coleta_actions_macOS", "iPhone 11 · iOS": "coleta_iphone"}
 # concorrencia: o PC usa processos; os celulares, threads (o iOS nao permite iniciar processos)
-CONCORRENCIAS = {"Notebook · Windows (processos)": "concorrencia", "iPhone 11 · iOS (threads)": "concorrencia_iphone",
-                 "Android (threads)": "concorrencia_android"}
+CONCORRENCIAS = {"Notebook · Windows (processos)": "concorrencia", "iPhone 11 · iOS (threads)": "concorrencia_iphone"}
 REFERENCIA = next(iter(AMBIENTES))
 LINUX = "Notebook · Linux (WSL2)"  # onde a queda do sistema foi simulada
 
@@ -287,9 +285,9 @@ def secao_replicacao(rep: pd.DataFrame, comp: pd.DataFrame) -> list[str]:
         "- **Actions:** máquinas virtuais do GitHub Actions com Ubuntu, Windows e macOS "
         "(`.github/workflows/lab05-replicacao.yml`). Hardware diferente do nosso, mas compartilhado e com ruído: "
         "servem para conferir a direção, não a magnitude.",
-        "- **Celulares:** a mesma coleta no armazenamento real de um iPhone 11 (app a-Shell) e, quando disponível, de "
-        "um Android (app Termux), com os comandos de `docs/lab05/coleta_celular.md`. É o tipo de aparelho a que se "
-        "referem os números de impacto.",
+        "- **Celular:** a mesma coleta no armazenamento real de um iPhone 11 (app a-Shell), com os comandos de "
+        "`docs/lab05/coleta_celular.md`. É o tipo de aparelho a que se referem os números de impacto. Não conseguimos "
+        "um aparelho Android para coletar; isso fica como limitação (ameaças, validade externa).",
         "",
         "| Ambiente | SQLite |",
         "| --- | --- |",

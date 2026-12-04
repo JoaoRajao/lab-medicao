@@ -8,7 +8,7 @@ A coleta completa (30 blocos × 3 cargas × 4 configurações, o mesmo script e 
 
 - **Notebook · Linux (WSL2):** Ubuntu 26.04 no mesmo notebook, bancos no ext4 (o `/tmp` do WSL fica em memória e foi evitado). Mudam o sistema, o sistema de arquivos e a versão do SQLite; o hardware é o mesmo.
 - **Actions:** máquinas virtuais do GitHub Actions com Ubuntu, Windows e macOS (`.github/workflows/lab05-replicacao.yml`). Hardware diferente do nosso, mas compartilhado e com ruído: servem para conferir a direção, não a magnitude.
-- **Celulares:** a mesma coleta no armazenamento real de um iPhone 11 (app a-Shell) e, quando disponível, de um Android (app Termux), com os comandos de `docs/lab05/coleta_celular.md`. É o tipo de aparelho a que se referem os números de impacto.
+- **Celular:** a mesma coleta no armazenamento real de um iPhone 11 (app a-Shell), com os comandos de `docs/lab05/coleta_celular.md`. É o tipo de aparelho a que se referem os números de impacto. Não conseguimos um aparelho Android para coletar; isso fica como limitação (ameaças, validade externa).
 
 | Ambiente | SQLite |
 | --- | --- |
