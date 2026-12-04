@@ -11,7 +11,7 @@
 
 | Seção | Issue | Situação |
 | --- | --- | --- |
-| 1. Software e evidências dos três critérios | #117 | Evidências registradas, aguardando confirmação do professor |
+| 1. Software e evidências dos três critérios | #117 | Feita (SQLite confirmado como exclusivo do grupo em 03/12/2026) |
 | 2. Pergunta de pesquisa, GQM, hipóteses e 7 categorias | #118 | Feita |
 | 3. Plano de coleta, instrumentação e coleta piloto | #119 | Feita (piloto rodado) |
 
@@ -54,7 +54,7 @@ Como essas configurações são escolhidas por quem desenvolve apps, navegadores
 
 ### 1.4 Confirmação do professor
 
-- [ ] Confirmar com o professor que nenhum outro grupo escolheu o SQLite, conforme a seção 10 do enunciado. Registrar a data e a confirmação na [issue #117](https://github.com/JoaoRajao/lab-medicao/issues/117) antes de encerrá-la.
+- [x] Confirmado em 03/12/2026 que nenhum outro grupo estuda o SQLite, conforme a seção 10 do enunciado ([issue #117](https://github.com/JoaoRajao/lab-medicao/issues/117)).
 
 ---
 
